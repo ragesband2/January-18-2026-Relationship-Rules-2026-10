@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Rules 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #4a148c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #7b1fa2;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rules-table th, .rules-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .rules-table th {
+            background-color: #7b1fa2;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .rules-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .rules-table tr:hover {
+            background-color: #e1bee7;
+            transition: background-color 0.3s ease;
+        }
+        
+        .rule-text {
+            cursor: pointer;
+            font-weight: 500;
+            color: #4a148c;
+            transition: color 0.3s ease;
+        }
+        
+        .rule-text:hover {
+            color: #7b1fa2;
+            text-decoration: underline;
+        }
+        
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .image-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .image-card:hover img {
+            filter: hue-rotate(30deg) saturate(150%);
+            transform: scale(1.05);
+        }
+        
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(123, 31, 162, 0.3), rgba(233, 30, 99, 0.3));
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .image-card:hover::before {
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(123, 31, 162, 0.7);
+        }
+        
+        .links-section {
+            margin-top: 40px;
+        }
+        
+        .links-title {
+            color: #4a148c;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .link-title {
+            color: #7b1fa2;
+            font-weight: bold;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .link-title:hover {
+            color: #4a148c;
+            text-decoration: underline;
+        }
+        
+        .link-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .link-button {
+            display: inline-block;
+            background-color: #7b1fa2;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .link-button:hover {
+            background-color: #4a148c;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .voice-button {
+            background-color: #7b1fa2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            background-color: #4a148c;
+        }
+        
+        .voice-button.active {
+            background-color: #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .rules-table {
+                font-size: 0.9rem;
+            }
+            
+            .rules-table th, .rules-table td {
+                padding: 10px;
+            }
+            
+            .image-container {
+                gap: 10px;
+            }
+            
+            .image-card {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Relationship Rules 2026</h1>
+            <p class="subtitle">Gabay para sa Matibay at Malusog na Relasyon</p>
+        </header>
+        
+        <div class="voice-controls">
+            <button class="voice-button" id="maleVoiceBtn">Lalaking Boses</button>
+            <button class="voice-button" id="femaleVoiceBtn">Babaeng Boses</button>
+        </div>
+        
+        <main>
+            <table class="rules-table">
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Regla</th>
+                        <th>Paliwanag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="rule-text" data-voice="Magpahinga sa mga problema bago mag-usap.">Komunikasyon</td>
+                        <td>Mag-usap nang bukas at tapat tungkol sa mga nararamdaman at kailangan.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="rule-text" data-voice="Respetuhin ang personal na espasyo at oras ng bawat isa.">Respeto</td>
+                        <td>Pahalagahan ang mga opinyon, desisyon, at hangganan ng partner mo.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="rule-text" data-voice="Maging tapat sa lahat ng oras, kahit sa mga mahirap na sitwasyon.">Pagiging Tapat</td>
+                        <td>Huwag itago ang mga bagay-bagay na maaaring makaapekto sa inyong relasyon.</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="rule-text" data-voice="Suportahan ang mga pangarap at mithiin ng bawat isa.">Suporta</td>
+                        <td>Maging unang tagahanga ng iyong partner sa kanilang mga pangarap.</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="rule-text" data-voice="Magbigay ng sapat na oras para sa sarili at para sa relasyon.">Pag-aalaga</td>
+                        <td>Tiyakin na kayong dalawa ay nag-aalaga sa pisikal at emosyonal na kalusugan.</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="rule-text" data-voice="Huwag magselos nang hindi kailangan.">Tiwala</td>
+                        <td>Magtiwala sa iyong partner at bigyan sila ng benisyo ng pagdududa.</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="rule-text" data-voice="Laging isama ang partner sa mga mahahalagang desisyon.">Pagkakaisa</td>
+                        <td>Gumawa ng mga desisyon bilang isang koponan, hindi bilang indibidwal.</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="rule-text" data-voice="Magbigay ng pagkakataon na magbago at lumago.">Pag-unlad</td>
+                        <td>Tanggapin na ang mga tao ay nagbabago at lumalago sa loob ng panahon.</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="rule-text" data-voice="Huwag hayaang lumipas ang mga espesyal na okasyon.">Pagdiriwang</td>
+                        <td>Gunitain at pagdiwangin ang mga mahahalagang pangyayari sa inyong relasyon.</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="rule-text" data-voice="Magpatawad at huwag na banggitin ang mga nakaraang mali.">Pagpapatawad</td>
+                        <td>Matuto nang magpatawad at harapin ang mga problema nang sama-sama.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="image-container">
+                <div class="image-card">
+                    <img src="https://picsum.photos/seed/love1/400/400.jpg" alt="Love">
+                </div>
+                <div class="image-card">
+                    <img src="https://picsum.photos/seed/couple2/400/400.jpg" alt="Couple">
+                </div>
+                <div class="image-card">
+                    <img src="https://picsum.photos/seed/trust3/400/400.jpg" alt="Trust">
+                </div>
+                <div class="image-card">
+                    <img src="https://picsum.photos/seed/communication4/400/400.jpg" alt="Communication">
+                </div>
+            </div>
+            
+            <section class="links-section">
+                <h2 class="links-title">Karagdagang Impormasyon</h2>
+                <div class="links-container">
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026/">Relationship Rules 2026 - Bahagi 1</h3>
+                        <p class="link-description">Unang bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 1">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-2/">Relationship Rules 2026 - Bahagi 2</h3>
+                        <p class="link-description">Pangalawang bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-2/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 2">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-3/">Relationship Rules 2026 - Bahagi 3</h3>
+                        <p class="link-description">Pangatlong bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-3/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 3">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-4/">Relationship Rules 2026 - Bahagi 4</h3>
+                        <p class="link-description">Pang-apat na bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-4/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 4">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-5/">Relationship Rules 2026 - Bahagi 5</h3>
+                        <p class="link-description">Pang-limang bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-5/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 5">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-6/">Relationship Rules 2026 - Bahagi 6</h3>
+                        <p class="link-description">Pang-anim na bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-6/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 6">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-7/">Relationship Rules 2026 - Bahagi 7</h3>
+                        <p class="link-description">Pang-pitong bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-7/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 7">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-8/">Relationship Rules 2026 - Bahagi 8</h3>
+                        <p class="link-description">Pang-walong bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-8/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 8">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-Red-Flags-vs-Green-Flags/">Red Flags vs Green Flags</h3>
+                        <p class="link-description">Gabay sa pagkilala ng mga red flags at green flags sa isang relasyon.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-Red-Flags-vs-Green-Flags/" class="link-button external-link" data-voice="Binubuksan ang Red Flags vs Green Flags">Buksan ang Link</a>
+                    </div>
+                    <div class="link-card">
+                        <h3 class="link-title" data-link="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-9/">Relationship Rules 2026 - Bahagi 9</h3>
+                        <p class="link-description">Pang-siyam na bahagi ng mga gabay para sa matibay na relasyon sa 2026.</p>
+                        <a href="https://ragesband2.github.io/January-18-2026-Relationship-Rules-2026-9/" class="link-button external-link" data-voice="Binubuksan ang Relationship Rules 2026 - Bahagi 9">Buksan ang Link</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Relationship Rules. Lahat ng karapatan ay nakalaan.</p>
+            <p>Ginawa para sa mga naghahanap ng tunay na pagmamahal.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Text-to-speech functionality
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        
+        // Initialize voices
+        function initializeVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Find male and female voices
+            maleVoice = voices.find(voice => voice.name.includes('Male') || voice.name.includes('male'));
+            femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('female'));
+            
+            // If specific gender voices not found, use defaults
+            if (!maleVoice) maleVoice = voices[0];
+            if (!femaleVoice) femaleVoice = voices[voices.length - 1];
+            
+            // Set default voice to female
+            currentVoice = femaleVoice;
+            document.getElementById('femaleVoiceBtn').classList.add('active');
+        }
+        
+        // Wait for voices to be loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = initializeVoices;
+        } else {
+            initializeVoices();
+        }
+        
+        // Voice button event listeners
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            currentVoice = maleVoice;
+            document.getElementById('maleVoiceBtn').classList.add('active');
+            document.getElementById('femaleVoiceBtn').classList.remove('active');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            currentVoice = femaleVoice;
+            document.getElementById('femaleVoiceBtn').classList.add('active');
+            document.getElementById('maleVoiceBtn').classList.remove('active');
+        });
+        
+        // Function to speak text
+        function speakText(text, callback) {
+            if (!currentVoice) {
+                initializeVoices();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.voice = currentVoice;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            if (callback) {
+                utterance.onend = callback;
+            }
+            
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Add click event to rule texts
+        document.querySelectorAll('.rule-text').forEach(element => {
+            element.addEventListener('click', function() {
+                const voiceText = this.getAttribute('data-voice');
+                speakText(voiceText);
+            });
+        });
+        
+        // Add click event to link titles
+        document.querySelectorAll('.link-title').forEach(element => {
+            element.addEventListener('click', function() {
+                const link = this.getAttribute('data-link');
+                window.open(link, '_blank');
+            });
+        });
+        
+        // Add click event to external links
+        document.querySelectorAll('.external-link').forEach(element => {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+                const voiceText = this.getAttribute('data-voice');
+                const href = this.getAttribute('href');
+                
+                speakText(voiceText, function() {
+                    window.open(href, '_blank');
+                });
+            });
+        });
+        
+        // Add random color change to images on hover
+        document.querySelectorAll('.image-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const img = this.querySelector('img');
+                const randomHue = Math.floor(Math.random() * 360);
+                img.style.filter = `hue-rotate(${randomHue}deg) saturate(150%)`;
+            });
+        });
+    </script>
+</body>
+</html>
